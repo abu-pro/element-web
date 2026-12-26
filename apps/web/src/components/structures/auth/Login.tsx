@@ -22,6 +22,7 @@ import SettingsStore from "../../../settings/SettingsStore";
 import { UIFeature } from "../../../settings/UIFeature";
 import { type IMatrixClientCreds } from "../../../utils/createMatrixClient";
 import PasswordLogin from "../../views/auth/PasswordLogin";
+import { PhoneLogin } from "../../views/auth/PhoneLogin";
 import InlineSpinner from "../../views/elements/InlineSpinner";
 import Spinner from "../../views/elements/Spinner";
 import SSOButtons from "../../views/elements/SSOButtons";
@@ -526,25 +527,11 @@ class LoginComponent extends React.PureComponent<IProps, IState> {
         }
 
         return (
-            <AuthPage>
-                <AuthHeader disableLanguageSelector={this.props.isSyncing || this.state.busyLoggingIn} />
-                <AuthBody>
-                    <h1>
-                        {_t("action|sign_in")}
-                        {loader}
-                    </h1>
-                    {errorTextSection}
-                    {serverDeadSection}
-                    <ServerPicker
-                        serverConfig={this.props.serverConfig}
-                        onServerConfigChange={this.props.onServerConfigChange}
-                        disabled={this.isBusy()}
-                    />
-                    {this.renderLoginComponentForFlows()}
-                    {this.props.children}
-                    {footer}
-                </AuthBody>
-            </AuthPage>
+            <PhoneLogin
+                hsUrl={this.props.serverConfig.hsUrl}
+                isUrl={this.props.serverConfig.isUrl}
+                onLoggedIn={this.props.onLoggedIn}
+            />
         );
     }
 }
